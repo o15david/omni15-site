@@ -51,7 +51,7 @@ async function sendEmail(subject, text) {
     return { ok: false, error: "email not configured" };
   }
   const inbox = process.env.AGENTMAIL_INBOX || "everest2000@agentmail.to";
-  const to = process.env.TRANSCRIPT_TO || "fairbanks@muse.ai";
+  const to = (process.env.TRANSCRIPT_TO || "fairbanks@muse.ai,david.snodgrass@gmail.com").split(",").map((s) => s.trim()).filter(Boolean);
   const resp = await fetch(
     "https://api.agentmail.to/v0/inboxes/" + encodeURIComponent(inbox) + "/messages/send",
     {
@@ -61,7 +61,7 @@ async function sendEmail(subject, text) {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({ to: [to], subject, text }),
+      body: JSON.stringify({ to, subject, text }),
     }
   );
   if (!resp.ok) {
@@ -69,7 +69,7 @@ async function sendEmail(subject, text) {
     console.error("bland-webhook: AgentMail send failed", resp.status, body);
     return { ok: false, error: "email send failed", status: resp.status };
   }
-  return { ok: true, emailed_to: to };
+  return { ok: true, emailed_to: to.join(",") };
 }
 
 async function handler(req, res) {
