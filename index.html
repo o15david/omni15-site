@@ -67,6 +67,9 @@
   .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .foot .brand{font-size:16px}
   .foot .brand img{width:26px;height:26px}
+  .legalinks{display:flex;gap:22px;flex-wrap:wrap}
+  .legalinks a{color:var(--muted)}
+  .legalinks a:hover{color:var(--text)}
   @media (max-width:820px){ .grid{grid-template-columns:1fr} h1{font-size:38px} .hero{padding:64px 0 54px} .contactbox{padding:32px 22px}
     .burger{display:inline-flex}
     .navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 24px 18px}
@@ -182,6 +185,11 @@
 <footer>
   <div class="wrap foot">
     <a class="brand" href="index.html"><img src="logo.svg" alt="omni15 logo">omni15</a>
+    <nav class="legalinks">
+      <a href="terms.html">Terms and Conditions</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookie Policy</a>
+    </nav>
     <div>OMNI15 LLC, Kansas City, Missouri.</div>
   </div>
 </footer>
